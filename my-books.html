@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Books - IUG Book Exchange</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/all.css" />
+  </head>
+
+  <body class="min-h-screen bg-[#f8f9f7] text-[#595959]">
+    <header
+      class="fixed top-0 left-0 z-10 w-full bg-white border-b border-[#dce0d9]"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4"
+      >
+        <a href="index.html" class="text-xl font-bold text-[#31081f]" dir="ltr"
+          >IUG Book Exchange</a
+        >
+
+        <div class="flex items-center gap-3">
+          <a
+            href="index.html"
+            class="border border-[#808f85] text-[#31081f] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#31081f] hover:text-white hover:border-[#31081f] transition-colors duration-200"
+          >
+            العودة للتصفح
+          </a>
+          <button
+            id="logoutButton"
+            type="button"
+            class="hidden bg-[#31081f] text-white px-4 py-2 rounded-lg text-sm font-medium cursor-pointer hover:bg-[#491030] transition-colors duration-200"
+          >
+            تسجيل الخروج
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 mt-20">
+      <section
+        id="authView"
+        class="max-w-md mx-auto bg-white border border-[#dce0d9] rounded-2xl p-6 sm:p-8 shadow-sm"
+      >
+        <div class="text-center mb-6">
+          <h1
+            id="authTitle"
+            class="text-2xl font-bold text-[#31081f]"
+            dir="ltr"
+          >
+            Sign In
+          </h1>
+          <p id="authSubtitle" class="text-sm mt-1">
+            سجّل دخولك لإدارة كتبك وإضافة كتاب جديد.
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-2 gap-2 bg-[#f8f9f7] p-1 rounded-xl border border-[#dce0d9] mb-6"
+          dir="ltr"
+        >
+          <button
+            id="tabLogin"
+            type="button"
+            class="py-2 rounded-lg text-sm font-semibold bg-[#31081f] text-white cursor-pointer transition-colors duration-200"
+          >
+            Sign In
+          </button>
+          <button
+            id="tabSignup"
+            type="button"
+            class="py-2 rounded-lg text-sm font-semibold text-[#595959] hover:text-[#31081f] hover:bg-white cursor-pointer transition-colors duration-200"
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="space-y-4" novalidate>
+          <label class="block">
+            <span class="text-sm font-medium text-[#31081f]"
+              >البريد الإلكتروني</span
+            >
+            <input
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="name@example.com"
+              dir="ltr"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1 text-left focus:outline-none focus:border-[#31081f]"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-[#31081f]">كلمة المرور</span>
+            <input
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              dir="ltr"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1 text-left focus:outline-none focus:border-[#31081f]"
+            />
+          </label>
+
+          <div
+            id="loginMessage"
+            class="hidden text-sm rounded-lg p-3 bg-[#fdf2f4] text-[#6b0f1a] border border-[#6b0f1a]/20"
+          >
+            <p id="loginMessageText"></p>
+            <button
+              id="switchToSignupBtn"
+              type="button"
+              class="hidden mt-2 underline font-semibold text-[#31081f] hover:text-[#6b0f1a] cursor-pointer transition-colors duration-200"
+            >
+              إنشاء حساب جديد بهذا البريد (Sign Up)
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-[#31081f] text-white py-3 rounded-lg font-semibold hover:bg-[#491030] cursor-pointer transition-colors duration-200"
+            dir="ltr"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="hidden space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block">
+              <span class="text-sm font-medium text-[#31081f]"
+                >الاسم الأول</span
+              >
+              <input
+                name="firstName"
+                type="text"
+                required
+                autocomplete="given-name"
+                class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1 focus:outline-none focus:border-[#31081f]"
+              />
+            </label>
+
+            <label class="block">
+              <span class="text-sm font-medium text-[#31081f]"
+                >اسم العائلة</span
+              >
+              <input
+                name="lastName"
+                type="text"
+                required
+                autocomplete="family-name"
+                class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1 focus:outline-none focus:border-[#31081f]"
+              />
+            </label>
+          </div>
+
+          <label class="block">
+            <span class="text-sm font-medium text-[#31081f]"
+              >البريد الإلكتروني</span
+            >
+            <input
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="name@example.com"
+              dir="ltr"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1 text-left focus:outline-none focus:border-[#31081f]"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-[#31081f]">كلمة المرور</span>
+            <input
+              name="password"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              placeholder="6 أحرف على الأقل"
+              dir="ltr"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1 text-left focus:outline-none focus:border-[#31081f]"
+            />
+          </label>
+          <p
+            id="signupMessage"
+            class="hidden text-sm rounded-lg p-3 bg-[#fdf2f4] text-[#6b0f1a] border border-[#6b0f1a]/20"
+          ></p>
+          <button
+            type="submit"
+            class="w-full bg-[#31081f] text-white py-3 rounded-lg font-semibold hover:bg-[#491030] cursor-pointer transition-colors duration-200"
+            dir="ltr"
+          >
+            Sign Up
+          </button>
+        </form>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashboardView" class="hidden">
+        <div
+          class="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#dce0d9] rounded-2xl p-6"
+        >
+          <div>
+            <h1 class="text-2xl font-bold text-[#31081f]">كتبي</h1>
+            <p id="userGreeting" class="text-sm mt-1"></p>
+          </div>
+          <button
+            id="addBookButton"
+            type="button"
+            class="bg-[#31081f] text-white px-5 py-2.5 rounded-lg font-medium cursor-pointer hover:bg-[#491030] transition-colors duration-200"
+          >
+            إضافة كتاب
+          </button>
+        </div>
+
+        <p id="formMessage" class="mt-4 text-sm font-medium text-[#6b0f1a]"></p>
+
+        <form
+          id="bookForm"
+          class="hidden mt-4 bg-white border border-[#dce0d9] rounded-2xl p-6 space-y-4"
+        >
+          <h2 class="text-lg font-bold text-[#31081f]">بيانات الكتاب الجديد</h2>
+
+          <label class="block">
+            <span>اسم الكتاب</span>
+            <input
+              name="title"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>الكلية</span>
+            <select
+              id="formFaculty"
+              name="faculty"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            ></select>
+          </label>
+          <label class="block">
+            <span>التخصص</span>
+            <input
+              name="specialty"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>المساق</span>
+            <input
+              name="course"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>السعر بالشيكل (0 = مجاني)</span>
+            <input
+              name="price"
+              type="number"
+              min="0"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>رقم الواتساب مع رمز الدولة</span>
+            <input
+              name="whatsapp"
+              type="tel"
+              required
+              placeholder="+970591234567"
+              dir="ltr"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>موقع تسليم الكتاب</span>
+            <input
+              name="place"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>صورة الكتاب</span>
+            <input
+              name="photo"
+              type="file"
+              accept="image/*"
+              required
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            />
+          </label>
+          <label class="block">
+            <span>معلومات اضافية حول الكتاب (يحتوي صفحات ناقصة/مظلل...)</span>
+            <textarea
+              name="notes"
+              required
+              rows="3"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"
+            ></textarea>
+          </label>
+          <button
+            type="submit"
+            class="bg-[#31081f] text-white px-5 py-2.5 rounded-lg font-medium cursor-pointer hover:bg-[#491030] transition-colors duration-200"
+          >
+            إرسال للمراجعة
+          </button>
+        </form>
+
+        <h2 class="text-xl font-bold text-[#31081f] mt-8">كتبي الحالية</h2>
+        <div
+          id="myBookList"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4"
+        ></div>
+        <p id="myBooksEmptyMessage" class="text-center py-8">
+          لم تضف أي كتب بعد.
+        </p>
+
+        <section
+          id="soldBooksSection"
+          class="hidden mt-12 pt-8 border-t border-[#dce0d9]"
+        >
+          <h2 class="text-xl font-bold text-[#31081f]">كتب تم بيعها</h2>
+          <div
+            id="soldBookList"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4"
+          ></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script type="module" src="js/my-books.js"></script>
+  </body>
+</html>

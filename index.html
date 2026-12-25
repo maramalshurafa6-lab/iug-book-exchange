@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Islamic University Book Exchange</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/all.css" />
+  </head>
+
+  <body class="min-h-screen bg-[#f8f9f7] text-[#595959]">
+    <header class="fixed top-0 left-0 z-10 w-full bg-white border-b border-[#dce0d9]">
+      <nav class="px-4 sm:px-14 py-4 flex flex-wrap items-center justify-between">
+        <a href="index.html" class="text-xl font-bold text-[#31081f]" dir="ltr">IUG Book Exchange</a>
+        <a
+          href="my-books.html"
+          class="bg-[#31081f] text-white px-4 py-2 rounded-lg hover:bg-[#491030] transition-colors duration-200"
+        >
+          كتبي
+        </a>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-10 mt-20">
+      <section class="rounded-xl px-6 py-12 text-center">
+        <div class="bg-white/90 rounded-xl p-6 max-w-3xl mx-auto">
+          <p>
+            «إِذَا مَاتَ الإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ:
+            إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ»
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold text-[#31081f]">الكتب المتاحة</h2>
+        <label for="facultyFilter" class="block mt-6 font-medium">الكلية</label>
+        <select id="facultyFilter" class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 mt-1"></select>
+        <div id="bookList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
+        <p id="emptyMessage" class="hidden text-center py-12">لا توجد كتب متاحة.</p>
+      </section>
+    </main>
+
+    <footer class="bg-[#31081f] text-white mt-12 pt-10 pb-5" dir="ltr">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <span class="text-xl font-bold tracking-wide">IUG Book Exchange</span>
+            </div>
+            <p class="text-sm leading-relaxed text-white/85 max-w-md text-right" dir="rtl">
+              منصة طلابية تساعد الطلبة في الحصول على الكتب الجامعية وتبادلها لتسهيل المسيرة الدراسية وتخفيف التكاليف. يمكنك تصفح الكتب المتاحة والتواصل مباشرة مع صاحب الكتاب عبر واتساب للتنسيق والاتفاق على موعد ومكان الاستلام بكل سهولة.
+            </p>
+          </div>
+
+          <form id="feedbackForm" class="w-full space-y-4 mt-2" dir="rtl">
+            <label for="feedback" class="block font-medium text-right">أخبرنا ما الذي يمكن تحسينه</label>
+            <textarea
+              id="feedback"
+              required
+              rows="3"
+              class="w-full bg-white border border-[#808f85] rounded-lg px-4 py-3 text-[#31081f] focus:outline-none focus:ring-2 focus:ring-white/50"
+            ></textarea>
+            <button
+              type="submit"
+              class="bg-white text-[#31081f] cursor-pointer font-medium px-5 py-2 rounded-lg hover:bg-[#f3e8ee] transition-colors duration-200"
+            >
+              أرسل لنا رسالة
+            </button>
+            <p id="feedbackMessage" class="text-sm text-white/90"></p>
+          </form>
+        </div>
+
+        <div class="mt-10 pt-6 border-t border-white/20 text-sm text-white/80">
+          <p>&copy; 2026 IUG Book Exchange. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>

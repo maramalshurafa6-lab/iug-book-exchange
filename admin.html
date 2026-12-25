@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin - IUG Book Exchange</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="css/all.css" />
+  </head>
+
+  <body class="min-h-screen bg-[#f8f9f7] text-[#595959]">
+    <header class="fixed top-0 left-0 z-10 w-full bg-white border-b border-[#dce0d9]">
+      <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="index.html" class="text-xl font-bold text-[#31081f]" dir="ltr">IUG Book Exchange</a>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="index.html"
+            class="border border-[#808f85] text-[#31081f] px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#31081f] hover:text-white hover:border-[#31081f] transition-colors duration-200"
+          >
+            العودة للتصفح
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 mt-20">
+      <section
+        id="adminGuardMessage"
+        class="hidden max-w-xl mx-auto bg-white border border-[#dce0d9] rounded-2xl p-6 text-center space-y-4"
+      >
+        <h1 class="text-xl font-bold text-[#31081f]">صلاحية وصول مطلوبة</h1>
+        <p id="adminGuardText" class="text-sm text-[#595959]">
+          هذه الصفحة مخصصة للمشرفين فقط.
+        </p>
+        <a
+          href="my-books.html"
+          class="inline-block bg-[#31081f] text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-[#491030] transition-colors duration-200"
+        >
+          الذهاب إلى تسجيل الدخول
+        </a>
+      </section>
+
+      <section id="adminContent" class="hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h1 class="text-2xl font-bold text-[#31081f]">الكتب بانتظار الموافقة</h1>
+          <span class="text-sm text-[#595959]" dir="ltr">Admin Panel</span>
+        </div>
+
+        <div id="pendingList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6"></div>
+        <p id="nothing" class="py-6">لا توجد كتب بانتظار المراجعة.</p>
+
+        <h2 class="text-2xl font-bold text-[#31081f] mt-12">رسائل الزوار</h2>
+        <ul id="messages" class="mt-4 space-y-2"></ul>
+        <p id="noMessages" class="hidden py-4 text-sm">لا توجد رسائل حتى الآن.</p>
+      </section>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>
